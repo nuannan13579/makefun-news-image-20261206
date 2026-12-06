@@ -353,8 +353,8 @@ function sceneTankers(cv: Canvas, sx: number, sy: number, sw: number, sh: number
   cv.rect(sx + 208, sy + 224, 102, 6, [140, 47, 38]);
   cv.rect(sx + 282, sy + 182, 22, 24, [232, 224, 204]);
   cv.rect(sx + 216, sy + 196, 14, 10, [192, 57, 43]);
-  cv.flame(sx + 236, sy + 206, 26);
-  cv.flame(sx + 262, sy + 206, 20);
+  cv.flame(sx + 236, sy + 206, 30);
+  cv.flame(sx + 262, sy + 206, 24);
   // Near tanker, ablaze along its deck.
   cv.rect(sx + 16, sy + 188, 192, 34, DARK);
   cv.rect(sx + 16, sy + 214, 192, 8, [140, 47, 38]);
@@ -363,9 +363,9 @@ function sceneTankers(cv: Canvas, sx: number, sy: number, sw: number, sh: number
     cv.rect(sx + 158, sy + 158 + r * 9, 24, 4, [31, 42, 68]);
   }
   cv.rect(sx + 40, sy + 168, 16, 20, [192, 57, 43]);
-  cv.flame(sx + 66, sy + 188, 34);
-  cv.flame(sx + 108, sy + 188, 28);
-  cv.flame(sx + 138, sy + 188, 22);
+  cv.flame(sx + 66, sy + 188, 40);
+  cv.flame(sx + 108, sy + 188, 34);
+  cv.flame(sx + 138, sy + 188, 26);
   // Smoke columns over the fires.
   cv.smoke(sx + 66, sy + 128, 26, [74, 74, 74], [110, 110, 110]);
   cv.smoke(sx + 240, sy + 150, 20, [74, 74, 74], [110, 110, 110]);
@@ -388,34 +388,42 @@ function sceneJet(cv: Canvas, sx: number, sy: number, sw: number, sh: number): v
     cv.rect(sx + 10 + i * 62, sy + 212 + (i % 2) * 30, 36, 3, [64, 130, 168]);
   }
   // Parachute and pilot, drifting down on the left.
-  cv.ellipse(sx + 66, sy + 62, 34, 20, [232, 84, 44]);
-  cv.rect(sx + 32, sy + 62, 68, 6, [245, 241, 230]);
-  cv.line(sx + 38, sy + 64, sx + 60, sy + 108, [60, 60, 60]);
-  cv.line(sx + 94, sy + 64, sx + 72, sy + 108, [60, 60, 60]);
-  cv.line(sx + 66, sy + 66, sx + 66, sy + 108, [60, 60, 60]);
-  cv.circle(sx + 66, sy + 112, 6, DARK);
-  cv.rect(sx + 60, sy + 118, 12, 16, DARK);
-  // The jet, nose-down toward the water.
+  cv.ellipse(sx + 54, sy + 60, 34, 20, [232, 84, 44]);
+  cv.ellipse(sx + 54, sy + 52, 20, 12, [245, 241, 230]);
+  cv.line(sx + 26, sy + 62, sx + 48, sy + 106, [60, 60, 60]);
+  cv.line(sx + 82, sy + 62, sx + 60, sy + 106, [60, 60, 60]);
+  cv.line(sx + 54, sy + 66, sx + 54, sy + 106, [60, 60, 60]);
+  cv.circle(sx + 54, sy + 110, 6, DARK);
+  cv.rect(sx + 48, sy + 116, 12, 16, DARK);
+  // The jet, nose-down toward the water: fuselage, swept wing, tail fin.
   const jet: RGB = [58, 63, 74];
   const jetDark: RGB = [46, 51, 61];
-  cv.thickLine(sx + 108, sy + 84, sx + 208, sy + 152, 11, jet);
+  cv.thickLine(sx + 104, sy + 78, sx + 204, sy + 148, 12, jet);
   cv.poly(
     [
-      [sx + 150, sy + 112],
-      [sx + 122, sy + 152],
-      [sx + 168, sy + 128],
+      [sx + 204, sy + 148],
+      [sx + 214, sy + 152],
+      [sx + 202, sy + 158],
     ],
     jetDark,
   );
   cv.poly(
     [
-      [sx + 112, sy + 86],
-      [sx + 98, sy + 58],
-      [sx + 124, sy + 80],
+      [sx + 148, sy + 110],
+      [sx + 116, sy + 158],
+      [sx + 168, sy + 126],
     ],
     jetDark,
   );
-  cv.circle(sx + 196, sy + 144, 5, [220, 235, 247]);
+  cv.poly(
+    [
+      [sx + 110, sy + 80],
+      [sx + 96, sy + 50],
+      [sx + 124, sy + 76],
+    ],
+    jetDark,
+  );
+  cv.ellipse(sx + 188, sy + 136, 8, 4, [220, 235, 247]);
   // Impact splash where the jet meets the sea.
   cv.ellipse(sx + 226, sy + 196, 46, 12, [234, 246, 255]);
   cv.ellipse(sx + 226, sy + 188, 30, 16, [255, 255, 255]);
@@ -541,7 +549,7 @@ function sceneFortHood(cv: Canvas, sx: number, sy: number, sw: number, sh: numbe
     cv.rect(bx, by - 28, 14, 22, squad);
     cv.rect(bx + 1, by - 6, 5, 12, squad);
     cv.rect(bx + 8, by - 6, 5, 12, squad);
-    cv.rect(bx + 16, by - 30, 3, 30, [60, 52, 40]);
+    cv.thickLine(bx + 17, by - 32, bx + 24, by + 4, 3, [96, 84, 64]);
   }
 }
 
@@ -630,10 +638,10 @@ function sceneTunnel(cv: Canvas, sx: number, sy: number, sw: number, sh: number)
   cv.rect(sx + 92, sy + 158, 138, 130, [10, 10, 10]);
   cv.ellipse(sx + 161, sy + 158, 69, 46, [10, 10, 10]);
   // The fire inside the mouth, and its glow on the concrete.
-  cv.ellipse(sx + 161, sy + 236, 78, 34, [255, 122, 26]);
-  cv.flame(sx + 130, sy + 272, 30);
-  cv.flame(sx + 168, sy + 276, 38);
-  cv.flame(sx + 202, sy + 272, 26);
+  cv.ellipse(sx + 161, sy + 240, 62, 24, [255, 122, 26]);
+  cv.flame(sx + 130, sy + 268, 34);
+  cv.flame(sx + 168, sy + 272, 44);
+  cv.flame(sx + 202, sy + 268, 30);
   // Smoke pouring out of the mouth and over the hillside.
   cv.smoke(sx + 150, sy + 132, 26, [64, 64, 64], [96, 96, 96]);
   cv.smoke(sx + 210, sy + 108, 20, [64, 64, 64], [96, 96, 96]);
